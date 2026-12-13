@@ -95,39 +95,46 @@ onMounted(loadPost)
       <p v-if="isLoading">Loading post…</p>
       <p v-else-if="errorMessage" role="alert">{{ errorMessage }}</p>
 
-        <form v-else @submit.prevent="updatePost">
-            <div class="form-row">
-            <label for="post-body">Post body</label>
-            <textarea
-                id="post-body"
-                v-model="body"
-                rows="6"
-                required
-                :disabled="isSaving"
-            ></textarea>
-            </div>
-    
-            <p v-if="saveError" role="alert">{{ saveError }}</p>
-    
-            <button
-            class="button button-primary"
-            type="submit"
+      <form v-else @submit.prevent="updatePost">
+        <div class="form-row">
+          <label for="post-body">Post body</label>
+          <textarea
+            id="post-body"
+            v-model="body"
+            rows="6"
+            required
             :disabled="isSaving"
-            >
-            Update
-            </button>
+          ></textarea>
+        </div>
 
-            <button
+        <p v-if="saveError" role="alert">{{ saveError }}</p>
+
+        <div class="post-form-actions">
+          <button class="button button-primary" type="submit" :disabled="isSaving">
+            Update
+          </button>
+
+          <button
             class="button button-secondary"
             type="button"
             :disabled="isSaving"
             @click="deletePost"
-            >
+          >
             Delete
-            </button>
-        </form>
+          </button>
+        </div>
+      </form>
 
       <RouterLink to="/">Back to Home</RouterLink>
     </section>
   </main>
 </template>
+
+<style scoped>
+.post-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+</style>
