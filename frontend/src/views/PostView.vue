@@ -13,7 +13,9 @@ const saveError = ref('')
 
 async function loadPost() {
   try {
-    const response = await fetch(`/api/posts/${route.params.id}`)
+    const response = await fetch(`http://localhost:3000/api/posts/${route.params.id}`, {
+      credentials: 'include',
+    })
 
     if (!response.ok) {
       errorMessage.value = 'Could not load this post.'
@@ -41,7 +43,8 @@ async function updatePost() {
   isSaving.value = true
 
   try {
-    const response = await fetch(`/api/posts/${route.params.id}`, {
+    const response = await fetch(`http://localhost:3000/api/posts/${route.params.id}`, {
+      credentials: 'include',
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ body: postBody }),
@@ -65,7 +68,8 @@ async function deletePost() {
   isSaving.value = true
 
   try {
-    const response = await fetch(`/api/posts/${route.params.id}`, {
+    const response = await fetch(`http://localhost:3000/api/posts/${route.params.id}`, {
+      credentials: 'include',
       method: 'DELETE',
     })
 
@@ -129,12 +133,3 @@ onMounted(loadPost)
     </section>
   </main>
 </template>
-
-<style scoped>
-.post-form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-</style>

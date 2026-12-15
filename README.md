@@ -1,26 +1,15 @@
-# PostIt — WAD Homework
+# PostIt — Homework 4
 
-A simple post-sharing website built with HTML, CSS, and JavaScript.
+The Vue frontend lives in `frontend/`. Use Node.js 22.18+ on the 22.x line or 24.12+.
 
-## Homework 2: Post data
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-### JSON file
-`res/json/posts.json` contains 10 posts. Each post includes:
-- A unique ID
-- Author name
-- Creation date
-- Post text
-- Optional link text and destination URL
-- Optional image path and alternative text
+Open http://localhost:8080. Run `npm run build` from the same directory to build the frontend.
 
-### JSON validation
-The JSON was validated successfully using JSONLint:
-https://jsonlint.com/
-
-### Online JSON endpoint
-https://raw.githubusercontent.com/pipioun/wad-homework-1/refs/heads/main/res/json/posts.json
-
-### Images
-Images are stored in `res/image/`.
-The JSON stores their relative paths as strings.
-Posts without an image use `null`.
+The feed starts empty. Registration is disabled until authentication is connected.
+The add and edit pages expect a separate API at `http://localhost:3000/api/posts`.
+They send the post body as JSON and include cookies. The backend is not part of this step.

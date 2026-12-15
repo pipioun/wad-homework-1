@@ -1,5 +1,5 @@
 {
-  "name": "homework-3",
+  "name": "postit-frontend",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,8 +10,7 @@
   },
   "dependencies": {
     "vue": "^3.5.42",
-    "vue-router": "^5.3.1",
-    "vuex": "^4.1.0"
+    "vue-router": "^5.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",

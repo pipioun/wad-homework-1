@@ -1,0 +1,281 @@
+/* Base and shared layout */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #17212b;
+  --muted: #66727d;
+  --paper: #fffdf9;
+  --surface: #ffffff;
+  --line: #dce4e8;
+  --accent: #c6432b;
+  --accent-dark: #b8412b;
+  --shadow: 0 18px 45px rgba(23, 33, 43, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.site-header,
+.site-footer {
+  width: min(92%, 980px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+/* Header and navigation */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav-link {
+  background-color: #ccc;
+  padding: 10px 18px;
+  font-weight: bold;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* Buttons */
+
+.button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  background-color: var(--accent);
+  color: white;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  background-color: var(--accent-dark);
+}
+
+.button-secondary {
+  background-color: transparent;
+  color: var(--muted);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  background-color: #eef2f3;
+  color: var(--ink);
+}
+
+/* Feed and posts */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+
+.posts {
+  width: 100%;
+  max-width: 600px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.post {
+  color: inherit;
+  text-decoration: none;
+  background-color: white;
+  border-radius: 12px;
+  padding: 1rem;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-wrap: anywhere;
+}
+
+.post time {
+  color: var(--muted);
+}
+
+.post:hover, .post:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Forms */
+
+.page-intro {
+  max-width: 620px;
+  margin-bottom: 30px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-row label {
+  font-weight: bold;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fbfcfc;
+  color: var(--ink);
+  padding: 13px 14px;
+}
+
+textarea {
+  min-height: 155px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid rgba(224, 90, 63, 0.2);
+  border-color: var(--accent);
+}
+
+.login-main {
+  width: min(92%, 980px);
+  min-height: calc(100vh - 140px);
+  margin: 0 auto;
+  padding: 70px 0 88px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-main .page-intro {
+  text-align: center;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.post-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+[role="alert"] {
+  color: var(--accent-dark);
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .nav-link {
+    padding: 10px;
+  }
+
+  .navbar {
+    min-height: 68px;
+  }
+
+  .button {
+    text-align: center;
+    width: 100%;
+  }
+  .login-main {
+    padding: 48px 0 64px;
+  }
+
+  .login-form {
+    padding: 24px;
+  }
+}
