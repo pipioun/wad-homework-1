@@ -56,27 +56,29 @@ export default {
   },
 
   methods: {
-    async loadPost() {
-      try {
-        const response = await fetch(`http://localhost:3000/api/posts/${this.$route.params.id}`, {
-          credentials: 'include',
+    loadPost() {
+      return fetch(`http://localhost:3000/api/posts/${this.$route.params.id}`, {
+        credentials: 'include',
+      })
+        .then((response) => {
+          if (!response.ok) {
+            this.errorMessage = 'Could not load this post.'
+            return
+          }
+
+          return response.json().then((post) => {
+            this.body = post.body
+          })
         })
-
-        if (!response.ok) {
-          this.errorMessage = 'Could not load this post.'
-          return
-        }
-
-        const post = await response.json()
-        this.body = post.body
-      } catch {
-        this.errorMessage = 'Could not load this post. Please try again.'
-      } finally {
-        this.isLoading = false
-      }
+        .catch(() => {
+          this.errorMessage = 'Could not load this post. Please try again.'
+        })
+        .finally(() => {
+          this.isLoading = false
+        })
     },
 
-    async updatePost() {
+    updatePost() {
       const postBody = this.body.trim()
       this.saveError = ''
 
@@ -87,48 +89,50 @@ export default {
 
       this.isSaving = true
 
-      try {
-        const response = await fetch(`http://localhost:3000/api/posts/${this.$route.params.id}`, {
-          credentials: 'include',
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ body: postBody }),
+      return fetch(`http://localhost:3000/api/posts/${this.$route.params.id}`, {
+        credentials: 'include',
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ body: postBody }),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            this.saveError = 'Could not update this post. Please try again.'
+            return
+          }
+
+          return this.$router.push({ name: 'home' })
         })
-
-        if (!response.ok) {
-          this.saveError = 'Could not update this post. Please try again.'
-          return
-        }
-
-        await this.$router.push({ name: 'home' })
-      } catch {
-        this.saveError = 'Could not reach the server. Please try again.'
-      } finally {
-        this.isSaving = false
-      }
+        .catch(() => {
+          this.saveError = 'Could not reach the server. Please try again.'
+        })
+        .finally(() => {
+          this.isSaving = false
+        })
     },
 
-    async deletePost() {
+    deletePost() {
       this.saveError = ''
       this.isSaving = true
 
-      try {
-        const response = await fetch(`http://localhost:3000/api/posts/${this.$route.params.id}`, {
-          credentials: 'include',
-          method: 'DELETE',
+      return fetch(`http://localhost:3000/api/posts/${this.$route.params.id}`, {
+        credentials: 'include',
+        method: 'DELETE',
+      })
+        .then((response) => {
+          if (!response.ok) {
+            this.saveError = 'Could not delete this post. Please try again.'
+            return
+          }
+
+          return this.$router.push({ name: 'home' })
         })
-
-        if (!response.ok) {
-          this.saveError = 'Could not delete this post. Please try again.'
-          return
-        }
-
-        await this.$router.push({ name: 'home' })
-      } catch {
-        this.saveError = 'Could not reach the server. Please try again.'
-      } finally {
-        this.isSaving = false
-      }
+        .catch(() => {
+          this.saveError = 'Could not reach the server. Please try again.'
+        })
+        .finally(() => {
+          this.isSaving = false
+        })
     },
   },
 

@@ -30,7 +30,7 @@ export default {
   },
 
   methods: {
-    async addPost() {
+    addPost() {
       const postBody = this.body.trim()
       this.errorMessage = ''
 
@@ -41,25 +41,26 @@ export default {
 
       this.isSaving = true
 
-      try {
-        const response = await fetch('http://localhost:3000/api/posts', {
-          credentials: 'include',
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ body: postBody }),
+      return fetch('http://localhost:3000/api/posts', {
+        credentials: 'include',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ body: postBody }),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            this.errorMessage = 'Could not save your post. Please try again.'
+            return
+          }
+
+          return this.$router.push({ name: 'home' })
         })
-
-        if (!response.ok) {
-          this.errorMessage = 'Could not save your post. Please try again.'
-          return
-        }
-
-        await this.$router.push({ name: 'home' })
-      } catch {
-        this.errorMessage = 'Could not reach the server. Please try again.'
-      } finally {
-        this.isSaving = false
-      }
+        .catch(() => {
+          this.errorMessage = 'Could not reach the server. Please try again.'
+        })
+        .finally(() => {
+          this.isSaving = false
+        })
     },
   },
 }

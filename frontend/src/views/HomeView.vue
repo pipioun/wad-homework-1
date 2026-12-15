@@ -40,60 +40,67 @@ export default {
   },
 
   methods: {
-    async fetchPosts() {
+    fetchPosts() {
       this.loading = true;
       this.error = "";
       this.loadFailed = false;
-      try {
-        const response = await fetch("http://localhost:3000/api/posts", {
-          credentials: "include",
-        });
-        if (response.status === 401) return this.$router.replace("/login");
-        if (!response.ok) throw new Error();
+      return fetch("http://localhost:3000/api/posts", {
+        credentials: "include",
+      })
+        .then((response) => {
+          if (response.status === 401) return this.$router.replace("/login");
+          if (!response.ok) throw new Error();
 
-        const posts = await response.json();
-        this.posts = posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-      } catch {
-        this.loadFailed = true;
-        this.error = "Could not load posts. Please try again.";
-      } finally {
-        this.loading = false;
-      }
+          return response.json().then((posts) => {
+            this.posts = posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+          })
+        })
+        .catch(() => {
+          this.loadFailed = true;
+          this.error = "Could not load posts. Please try again.";
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
 
-    async deleteAllPosts() {
+    deleteAllPosts() {
       if (!window.confirm("Delete all posts? This cannot be undone.")) return;
 
       this.busy = true;
       this.error = "";
-      try {
-        const response = await fetch("http://localhost:3000/api/posts", {
-          method: "DELETE",
-          credentials: "include",
+      return fetch("http://localhost:3000/api/posts", {
+        method: "DELETE",
+        credentials: "include",
+      })
+        .then((response) => {
+          if (response.status === 401) return this.$router.replace("/login");
+          if (!response.ok) throw new Error();
+          this.posts = [];
+        })
+        .catch(() => {
+          this.error = "Could not delete the posts. Please try again.";
+        })
+        .finally(() => {
+          this.busy = false;
         });
-        if (response.status === 401) return this.$router.replace("/login");
-        if (!response.ok) throw new Error();
-        this.posts = [];
-      } catch {
-        this.error = "Could not delete the posts. Please try again.";
-      } finally {
-        this.busy = false;
-      }
     },
 
-    async logout() {
+    logout() {
       this.busy = true;
-      try {
-        const response = await fetch("http://localhost:3000/auth/logout", {
-          credentials: "include",
+      return fetch("http://localhost:3000/auth/logout", {
+        credentials: "include",
+      })
+        .then((response) => {
+          if (!response.ok && response.status !== 401) throw new Error();
+          return this.$router.replace("/login");
+        })
+        .catch(() => {
+          this.error = "Could not log out. Please try again.";
+        })
+        .finally(() => {
+          this.busy = false;
         });
-        if (!response.ok && response.status !== 401) throw new Error();
-        await this.$router.replace("/login");
-      } catch {
-        this.error = "Could not log out. Please try again.";
-      } finally {
-        this.busy = false;
-      }
     },
   },
 

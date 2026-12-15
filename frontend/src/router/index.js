@@ -8,12 +8,10 @@ import PostView from '../views/PostView.vue'
 import auth from '../auth.js'
 import ContactView from '../views/ContactView.vue'
 
-async function requireLogin() {
-  try {
-    if (!(await auth.authenticated())) return '/login'
-  } catch {
-    return '/login?offline=1'
-  }
+function requireLogin() {
+  return auth.authenticated()
+    .then((loggedIn) => loggedIn ? true : '/login')
+    .catch(() => '/login?offline=1')
 }
 
 const router = createRouter({
