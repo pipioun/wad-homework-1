@@ -55,8 +55,19 @@ On later runs, start PostgreSQL, run `npm start` in `backend/` and run `npm run 
 
 ## 3. Check the application
 
+### Test accounts
+
+Use these credentials for local testing only. On a fresh database, register each account through [Sign Up](http://localhost:8080/signup). Log out between registrations.
+
+| Email | Password |
+| --- | --- |
+| `test@test.de` | `test1` |
+| `test2@test.de` | `test2` |
+
+### Test steps
+
 1. Open the homepage while signed out. You should reach the login page. Check that [Contacts](http://localhost:8080/contacts) opens without signing in.
-2. Choose **Sign Up** and register a test account. The app should open the feed automatically.
+2. Log in with the first test account. The app should open the feed automatically.
 3. Choose **Add Post**, enter text and save. Reload the page to verify that the post persists.
 4. Open a post, update it and check the new text in the feed. Open it again and delete it.
 5. In a test database, create two posts and confirm **Delete All**. The feed should be empty after a reload.

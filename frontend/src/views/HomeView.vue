@@ -1,18 +1,21 @@
 <template>
   <main class="feed" aria-label="Posts">
-    <button class="button" @click="logout" :disabled="busy">Logout</button>
+    <div class="feed-heading">
+      <h1>Posts</h1>
+      <button class="button button-secondary" @click="logout" :disabled="busy">Logout</button>
+    </div>
 
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="loading" role="status">Loading posts…</p>
-    <button v-else-if="loadFailed" class="button" @click="fetchPosts">Try again</button>
+    <button v-else-if="loadFailed" class="button button-primary" @click="fetchPosts">Try again</button>
     <p v-else-if="!posts.length" role="status">No posts yet.</p>
     <section v-else class="posts" aria-label="All posts">
       <PostCard v-for="post in posts" :key="post.id" :post="post" />
     </section>
 
     <div class="feed-actions">
-      <RouterLink class="button" to="/posts/new">Add Post</RouterLink>
-      <button class="button" @click="deleteAllPosts" :disabled="busy || !posts.length">
+      <RouterLink class="button button-primary" to="/posts/new">Add Post</RouterLink>
+      <button class="button button-primary" @click="deleteAllPosts" :disabled="busy || !posts.length">
         Delete All
       </button>
     </div>
