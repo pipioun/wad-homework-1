@@ -1,12 +1,9 @@
 <template>
   <header class="site-header">
     <nav class="navbar">
-      <RouterLink class="brand" to="/">PostIt</RouterLink>
-
-      <div class="nav-actions">
-        <RouterLink class="nav-link" to="/">Home</RouterLink>
-        <RouterLink class="nav-link" to="/signup">Sign Up</RouterLink>
-      </div>
+      <RouterLink to="/">Home</RouterLink>
+      <span aria-hidden="true">|</span>
+      <RouterLink to="/contacts">Contacts</RouterLink>
     </nav>
   </header>
 </template>

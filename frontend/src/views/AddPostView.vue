@@ -1,45 +1,3 @@
-<script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-const body = ref('')
-const errorMessage = ref('')
-const isSaving = ref(false)
-
-async function addPost() {
-  const postBody = body.value.trim()
-  errorMessage.value = ''
-
-  if (!postBody) {
-    errorMessage.value = 'Enter some text for your post.'
-    return
-  }
-
-  isSaving.value = true
-
-  try {
-    const response = await fetch('http://localhost:3000/api/posts', {
-      credentials: 'include',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ body: postBody }),
-    })
-
-    if (!response.ok) {
-      errorMessage.value = 'Could not save your post. Please try again.'
-      return
-    }
-
-    await router.push({ name: 'home' })
-  } catch {
-    errorMessage.value = 'Could not reach the server. Please try again.'
-  } finally {
-    isSaving.value = false
-  }
-}
-</script>
-
 <template>
   <main class="login-main">
     <section class="page-intro">
@@ -60,3 +18,49 @@ async function addPost() {
     </form>
   </main>
 </template>
+
+<script>
+export default {
+  data() {
+    return {
+      body: '',
+      errorMessage: '',
+      isSaving: false,
+    }
+  },
+
+  methods: {
+    async addPost() {
+      const postBody = this.body.trim()
+      this.errorMessage = ''
+
+      if (!postBody) {
+        this.errorMessage = 'Enter some text for your post.'
+        return
+      }
+
+      this.isSaving = true
+
+      try {
+        const response = await fetch('http://localhost:3000/api/posts', {
+          credentials: 'include',
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ body: postBody }),
+        })
+
+        if (!response.ok) {
+          this.errorMessage = 'Could not save your post. Please try again.'
+          return
+        }
+
+        await this.$router.push({ name: 'home' })
+      } catch {
+        this.errorMessage = 'Could not reach the server. Please try again.'
+      } finally {
+        this.isSaving = false
+      }
+    },
+  },
+}
+</script>
